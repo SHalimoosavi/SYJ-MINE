@@ -11,7 +11,7 @@ permissions:
 jobs:
   test:
     name: Python ${{ matrix.python-version }} / ${{ matrix.os }}
-    if: ${{ github.event_name == 'pull_request' || github.event.head_commit.message != 'release: v0.11.0-RC2' }}
+    if: "${{ github.event_name == 'pull_request' || github.event.head_commit.message != 'release: v0.11.0-RC2' }}"
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
