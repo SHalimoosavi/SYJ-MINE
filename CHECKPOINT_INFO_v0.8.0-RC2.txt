@@ -1,0 +1,8 @@
+SYJ Mining Platform v0.8.0-RC2
+
+RC1 hardening checkpoint.
+- Deterministic MiningEngine shutdown joins owned worker/telemetry/Stratum threads.
+- Stratum socket timeout is treated as a normal polling condition; stop() closes the socket.
+- RandomX defaults to flags=0 on Android/ARM Linux, with SYJ_RANDOMX_FLAGS explicit override.
+- Immediate telemetry sampling and monotonic scheduling retained.
+- EXECUTION_POLICY_AUTHORIZED remains fail-closed by default.

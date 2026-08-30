@@ -1,0 +1,12 @@
+SYJ Mining Platform v0.8.0-RC3
+
+RC3 purpose:
+- Bridge raw RandomXAPI instances passed directly to RandomXWorker.
+- Keep RandomX resource lifecycle in NativeRandomXBackend/RandomXDatasetManager.
+- Provide preferred typed RandomXJob(blob, seed_hash, target, algorithm="rx/0") constructor while retaining v0.8 positional compatibility.
+- Harden buffered-socket timeout handling so Android/Python timeout OSErrors do not kill the Stratum receive thread.
+- Use keyword construction in StratumMiningBackend to prevent interface-order mismatches.
+
+Security:
+- EXECUTION_POLICY_AUTHORIZED remains False by default.
+- No public pool is contacted by the test suite; integration uses MockStratumServer.

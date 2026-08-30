@@ -1,0 +1,21 @@
+SYJ-Mining-Platform v0.4.22-QC1
+CHECKPOINT: POST-GOLDEN-REFERENCE / PRE-RS485
+
+Validated:
+- Python compilation: PASS
+- Regression tests: 7/7 PASS
+- Artifact SHA-256: 7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d
+- Artifact size: 1311248 bytes
+- Golden reference: PASS
+- Golden result: aac101905c037428abc2b21e5a5dbf4a520c38a400448c288113b84728bffb54
+- Security locks:
+  economics_authorized=False
+  execution_enabled=False
+- Fail-closed power gate: PASS
+- RS-485 meter: NOT CONNECTED
+- Live power qualification: NOT COMPLETED
+- 3-run QC1 qualification: NOT COMPLETED
+- Hashrate CV from uncontrolled software stability runs: 15.642% FAIL
+- Next phase: physical RS-485/Modbus meter integration and live telemetry validation
+
+Do NOT alter the security locks or QC thresholds when resuming.

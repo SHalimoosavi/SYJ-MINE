@@ -1,0 +1,7 @@
+SYJ-Mining-Platform v0.10.0-RC2
+Full End-to-End Control-Plane & Backend Integration.
+Baseline: v0.10.0-RC1 uploaded archive; uploaded SHA verified in build environment separately.
+Control-plane adapter reads authoritative MiningEngine, StratumClient, LeaseManager and PowerCollector state.
+REST and WebSocket telemetry use the same state bus.
+Mutating controls are HMAC-authenticated, execution-policy gated and lease-fenced.
+Existing tests in the baseline archive are preserved; RC2 adds end-to-end integration qualification.

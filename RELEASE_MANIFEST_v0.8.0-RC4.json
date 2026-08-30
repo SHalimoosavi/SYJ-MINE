@@ -1,0 +1,33 @@
+{
+  "version": "0.8.0",
+  "status": "GA_RELEASE_CANDIDATE",
+  "baseline": {
+    "version": "0.8.0-RC3",
+    "source": "frozen target-qualified RC3"
+  },
+  "randomx_artifact": {
+    "size_bytes": 1311248,
+    "sha256": "7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d"
+  },
+  "execution_policy": {
+    "default_authorized": false,
+    "explicit_cli_flag": "--authorize-mining"
+  },
+  "hardening": [
+    "lease fencing token propagation",
+    "token-stable submit gate",
+    "Stratum direct-socket receive loop",
+    "keepalive mining.ping",
+    "bounded reconnect backoff",
+    "environment overrides for RandomX library and flags",
+    "pytest asyncio fixture loop explicitly function-scoped"
+  ],
+  "qa": {
+    "regression_baseline": 109,
+    "rc4_added_tests": 6,
+    "expected_total": 115,
+    "compileall": "PASS",
+    "cache_directories_excluded": true
+  },
+  "release": "SYJ-Mining-Platform-v0.8.0"
+}

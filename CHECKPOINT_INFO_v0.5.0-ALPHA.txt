@@ -1,0 +1,28 @@
+SYJ Mining Platform v0.5.0-ALPHA
+POST v0.4.22-QC1 / MINING ENGINE + DUAL-NODE SUPERVISOR
+
+Inherited:
+- RandomX artifact pin preserved
+- Golden reference preserved
+- v0.4.22 regression/QC files preserved
+- Security principle preserved
+
+Added:
+- SoftwarePowerProvider
+- MiningEngine lifecycle and PC/Termux thread profiles
+- NodeSupervisor state machine
+- Heartbeat server/client
+- >30s automatic Termux failover
+- PC resume handoff protocol
+- syj-miner CLI
+- pytest suite
+
+Not yet production complete:
+- authenticated cross-device IPC
+- durable distributed state / split-brain fencing
+- production pool/Stratum adapter
+- real wallet/payout integration
+- autonomous service installation
+- physical power qualification
+
+EXECUTION_POLICY_AUTHORIZED defaults to False.

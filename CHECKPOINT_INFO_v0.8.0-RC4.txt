@@ -1,0 +1,6 @@
+SYJ-Mining-Platform v0.8.0-RC4
+GA RELEASE CANDIDATE
+
+Baseline: v0.8.0-RC3 target-qualified
+Hardening: fencing propagation, token-stable submit gate, direct socket Stratum transport, keepalive, reconnect backoff, environment ergonomics, pytest warning removal.
+RandomX artifact SHA256: 7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d

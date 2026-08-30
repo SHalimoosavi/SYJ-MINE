@@ -1,0 +1,17 @@
+SYJ Mining Platform v0.8.0-RC1 build notes
+
+Baseline: v0.7.0-WORKING
+Baseline archive SHA256: a517b221a34714a10dc238ef14b42757b750560a98d131c26b1eb956d45234e5
+
+RandomX artifact is validated independently by size and SHA-256:
+1311248 bytes
+7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d
+
+Live mining is fail-closed. EXECUTION_POLICY_AUTHORIZED is False by default.
+A production run must explicitly enable authorization through configuration or --authorize-mining.
+
+The pinned artifact is a benchmark/executable provenance object; the native RandomX execution path
+requires a compatible librandomx shared library configured as randomx_library / SYJ_RANDOMX_LIBRARY.
+The release does not falsely treat the pinned executable as a shared library.
+
+Archive packaging excludes __pycache__ and .pytest_cache.

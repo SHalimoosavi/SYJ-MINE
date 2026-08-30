@@ -1,0 +1,28 @@
+{
+  "version": "0.8.0-RC1",
+  "status": "RELEASE_CANDIDATE",
+  "baseline": {
+    "version": "0.7.0-WORKING",
+    "sha256": "a517b221a34714a10dc238ef14b42757b750560a98d131c26b1eb956d45234e5"
+  },
+  "randomx_artifact": {
+    "size_bytes": 1311248,
+    "sha256": "7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d"
+  },
+  "execution_policy": {
+    "default_authorized": false,
+    "explicit_cli_flag": "--authorize-mining"
+  },
+  "operational_phases": [
+    "real RandomX ctypes backend with cache/dataset/VM lifecycle",
+    "Stratum v1 TCP/TLS session, jobs, difficulty, submissions and reconnect",
+    "lease/fencing-gated worker orchestration",
+    "dual-node heartbeat failover and authenticated handoff"
+  ],
+  "test_suite": {
+    "regression_and_integration_tests": 105,
+    "integration_module": "tests/test_v0_8_0.py",
+    "mock_server": "stratum_test_server.py"
+  },
+  "excluded_from_archive": ["__pycache__", ".pytest_cache"]
+}

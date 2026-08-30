@@ -1,0 +1,23 @@
+SYJ Mining Platform v0.6.1
+Deterministic Telemetry & Stratum Worker Bridge
+
+Implemented:
+- deterministic first PowerProvider sample
+- provider lifecycle and clean telemetry shutdown
+- idempotent Termux standby handoff
+- Stratum v1 JSON/TCP/TLS protocol boundary
+- RandomX native adapter boundary with fail-closed backend requirement
+- target/difficulty and nonce helpers
+- lease/fencing reference authority and network client
+- safe optional config.json loading
+
+Security:
+- EXECUTION_POLICY_AUTHORIZED remains False by default
+- pinned benchmark SHA-256 remains 7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d
+- pinned benchmark size remains 1,311,248 bytes
+- no credentials included
+
+Qualification:
+- Unit tests validate deterministic behavior and protocol parsing.
+- The pinned benchmark executable is not claimed to be a Stratum worker.
+- Live RandomX/pool execution remains gated until a verified native RandomX backend and end-to-end pool acceptance are proven.

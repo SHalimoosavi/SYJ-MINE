@@ -1,0 +1,25 @@
+{
+  "release": "0.11.0-RC2",
+  "status": "production deployment hardening release candidate",
+  "baseline": "0.10.0",
+  "immediate_baseline": "0.11.0-RC1",
+  "baseline_sha256": "463b5063eb74075701e9a4129274a41c50ecae487d742fb3728d481c95b7d022",
+  "web_static": "docs/",
+  "pages_workflow": ".github/workflows/pages.yml",
+  "ci_workflow": ".github/workflows/ci.yml",
+  "security_default": {
+    "execution_policy_authorized": false,
+    "cors": "same-origin/local-loopback by default",
+    "github_pages_origin": "explicit opt-in via SYJ_WEB_ALLOWED_ORIGINS",
+    "websocket_origin_validation": true,
+    "credential_storage": "sessionStorage"
+  },
+  "qualification": {
+    "compileall": true,
+    "ruff": "E,F,W",
+    "python": ["3.10", "3.11", "3.12", "3.13", "3.14"],
+    "os": ["ubuntu-latest", "macos-latest"]
+  },
+  "archive_root": "SYJ-Mining-Platform-v0.11.0-RC2/",
+  "forbidden_artifacts": ["__pycache__", ".pytest_cache", "*.pyc", "*.pyo"]
+}

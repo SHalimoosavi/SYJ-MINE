@@ -1,0 +1,39 @@
+{
+  "build": "v0.4.22-QC1",
+  "measurement_gate": "REJECTED",
+  "preflight_pass": false,
+  "security": {
+    "economics_authorized": false,
+    "execution_enabled": false
+  },
+  "artifact": {
+    "path": "/data/data/com.termux/files/home/SYJ-RandomX-v1.2.3-prepared/randomx-benchmark",
+    "expected_sha256": "7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d",
+    "expected_size_bytes": 1311248
+  },
+  "campaign": {
+    "runs_required": 3,
+    "candidate_arguments": [
+      "--mine",
+      "--jit",
+      "--softAes",
+      "--threads",
+      "4",
+      "--init",
+      "4",
+      "--nonces",
+      "10000"
+    ],
+    "timeout_seconds": 300,
+    "power_max_gap_seconds": 2.0,
+    "power_min_coverage": 0.95,
+    "hashrate_cv_max_percent": 3.0
+  },
+  "golden_reference": {
+    "path": "/data/data/com.termux/files/home/SYJ-Mining-Platform-v0.4.22-QC1/SYJ-Mining-Platform-v0.4.22-QC1/golden_reference_v0.4.22.json",
+    "validated": true,
+    "calculated_result": "aac101905c037428abc2b21e5a5dbf4a520c38a400448c288113b84728bffb54"
+  },
+  "runs": [],
+  "failure": "REAL_POWER_ENDPOINT_UNCONFIGURED:SYJ_QC1_METER_PORT,SYJ_QC1_METER_BAUD,SYJ_QC1_METER_SLAVE,SYJ_QC1_VOLTAGE_REGISTER,SYJ_QC1_CURRENT_REGISTER,SYJ_QC1_POWER_REGISTER"
+}

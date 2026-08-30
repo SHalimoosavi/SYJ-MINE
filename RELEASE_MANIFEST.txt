@@ -1,0 +1,33 @@
+SYJ-Mining-Platform v0.11.0-RC2 — RELEASE CANDIDATE MANIFEST
+
+Release: 0.11.0-RC2
+Status: Production Deployment / GitHub Pages Release Candidate
+Hardening track: GitHub CI + GitHub Pages + HTTP/WebSocket edge security
+Baseline: v0.11.0-RC1
+Baseline archive SHA-256: 463b5063eb74075701e9a4129274a41c50ecae487d742fb3728d481c95b7d022
+
+Scope:
+- Preserves the v0.11.0-RC1 mining engine, lease/fencing authority, telemetry and fail-closed execution gate.
+- Makes docs/ the single canonical operator dashboard and removes the divergent web/ frontend.
+- Deploys docs/ through GitHub Pages Actions with explicit Pages permissions and no Jekyll processing.
+- Hardens static file resolution against path traversal.
+- Replaces wildcard CORS with same-origin/local-loopback defaults and explicit allowlisting.
+- Validates browser Origin headers before WebSocket handshakes.
+- Changes operator credential persistence from localStorage to sessionStorage.
+- Fixes QC1 runner integration to use the authoritative run_one() measurement path.
+- Establishes Ruff E/F/W policy and deterministic CI across Python 3.10–3.14 on Ubuntu and macOS.
+- Adds RC2 regression coverage for traversal, CORS and WebSocket origin controls.
+
+Security:
+- EXECUTION_POLICY_AUTHORIZED remains False by default.
+- Static dashboard never grants mining authority.
+- HMAC-SHA256 operator secrets are retained only for the active browser session when explicitly enabled.
+- GitHub Pages is not an API proxy; operators must explicitly configure a trusted origin on the local node before using cross-origin control.
+- Operators should prefer HTTPS/WSS and should never expose a mining control endpoint directly to an untrusted network.
+
+Qualification:
+- Inherited regression suite retained and extended with RC2 edge-security tests.
+- Clean compilation required: python -m compileall -q .
+- Ruff lint and formatting checks required to pass with zero errors.
+- Archive root is exactly SYJ-Mining-Platform-v0.11.0-RC2/.
+- __pycache__, .pytest_cache, *.pyc, *.pyo, .ruff_cache, .env and build caches are excluded from the archive.
