@@ -1,0 +1,41 @@
+{
+  "product": "SYJ-Mining-Platform",
+  "release": "0.10.0",
+  "status": "General Availability",
+  "baseline": "0.10.0-RC2",
+  "scope": [
+    "Authoritative ControlPlaneAdapter state bus",
+    "REST and WebSocket control plane",
+    "Real MiningEngine/Stratum/lease/power telemetry",
+    "HMAC-SHA256 authenticated controls",
+    "Fail-closed execution policy",
+    "Lease fencing and single-active-lease invariant",
+    "Native RandomX PC and Android/Termux support",
+    "Deterministic thread lifecycle and cache-free packaging"
+  ],
+  "security": {
+    "execution_policy_authorized_default": false,
+    "hmac": "HMAC-SHA256",
+    "bearer_supported": true,
+    "single_active_lease": true,
+    "direct_miner_memory_mutation_from_web": false
+  },
+  "runtime": {
+    "node_npm_required": false,
+    "default_bind": "127.0.0.1:8080",
+    "version": "0.10.0"
+  },
+  "tests": {
+    "rc2_baseline": 174,
+    "ga_qualification_file": "tests/test_v0_10_0_ga.py",
+    "full_suite_passed": 181
+  },
+  "packaging": {
+    "canonical_root": "SYJ-Mining-Platform-v0.10.0/",
+    "exclude": [
+      "__pycache__",
+      ".pytest_cache",
+      "*.pyc"
+    ]
+  }
+}

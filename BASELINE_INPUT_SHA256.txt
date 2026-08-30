@@ -1,0 +1,2 @@
+3bfe9c339fa7f633ef95a91eb57f04601b75825367f73747f75d0b9ec3e033e1  SYJ-Mining-Platform-v0.10.0-RC1.zip (received baseline)
+c8ab752e584ec11b7e0b80b72408c566df1b7f980c99c71a225784a8cd558666  user-reported baseline SHA-256 (does not match received archive)

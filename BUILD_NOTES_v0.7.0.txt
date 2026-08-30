@@ -1,0 +1,21 @@
+v0.7.0 build notes
+
+This is a source release. It contains the libRandomX ctypes integration and
+does not embed a platform-specific shared object. Set SYJ_RANDOMX_LIBRARY or
+randomx_library to a compatible libRandomX build before live mining.
+
+The historical pinned benchmark artifact is an external deployment input:
+size 1311248 bytes
+SHA-256 7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d
+
+Live execution is fail-closed. Keep execution_policy_authorized=false unless
+the operator explicitly authorizes mining. Live MiningEngine construction also
+requires a lease_checker; share submission is refused without current lease
+ownership.
+
+Qualification performed in the build environment:
+- legacy regression suite: 89 passed
+- v0.7.0 suite: 6 passed
+- total: 95 passed
+- python -m compileall -q .: PASS
+- worker/control/telemetry thread leak check: PASS (0)

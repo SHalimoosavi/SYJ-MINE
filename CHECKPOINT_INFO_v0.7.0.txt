@@ -1,0 +1,13 @@
+SYJ Mining Platform v0.7.0
+STATUS: SOURCE RELEASE CANDIDATE / QUALIFIED IN MOCK+REGRESSION TESTS
+BASELINE: v0.6.1 frozen checkpoint
+LEGACY REGRESSIONS: PASS
+TOTAL TESTS: 95 PASS
+PYTHON COMPILEALL: PASS
+SECURITY DEFAULT: EXECUTION_POLICY_AUTHORIZED=False
+RANDOMX PINNED ARTIFACT SHA256: 7149e7179574a7e64e0c3f819779306f008c3eaad822b074960b7dcc2473d4d
+RANDOMX PINNED ARTIFACT SIZE: 1311248
+NOTE: The pinned benchmark artifact and deployment-specific libRandomX are
+external inputs and are intentionally not embedded in this source archive.
+Real pool mining requires a compatible native RandomX shared library, valid
+pool credentials, and an independently provisioned lease authority/guard.

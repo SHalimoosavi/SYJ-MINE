@@ -1,0 +1,18 @@
+{
+  "product": "SYJ-Mining-Platform",
+  "release": "0.9.0-RC1",
+  "status": "Release Candidate",
+  "baseline": "0.8.0 GA",
+  "scope": [
+    "Production observability and telemetry",
+    "Live Stratum multi-pool failover and keepalive enforcement",
+    "HMAC-authenticated fleet administration",
+    "Single-active-lease and fail-closed execution preservation"
+  ],
+  "tests": "tests/test_v0_9_0.py",
+  "security": {
+    "execution_policy_authorized_default": false,
+    "hmac": "HMAC-SHA256",
+    "tls_hostname_validation": true
+  }
+}

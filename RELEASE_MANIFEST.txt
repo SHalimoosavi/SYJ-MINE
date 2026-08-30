@@ -1,0 +1,29 @@
+SYJ-Mining-Platform v0.11.0-RC1 — RELEASE CANDIDATE MANIFEST
+
+Release: 0.11.0-RC1
+Status: Production Deployment / GitHub Pages Release Candidate
+Baseline: v0.10.0 General Availability
+Baseline archive SHA-256: 60c2033220a148d5a0213f6324fd250c264faa9aed0cc0eaaf7cd6db8d637d5e
+
+Scope:
+- Preserves the v0.10.0 GA mining engine, lease/fencing authority, telemetry, fail-closed execution gate and Web Control Plane.
+- Adds a zero-dependency static operator dashboard under docs/ for GitHub Pages.
+- Adds endpoint selection, WebSocket telemetry, operator HMAC envelope generation and optional browser-local credential persistence.
+- Adds responsive desktop/mobile dashboard presentation for desktop browsers and Android/iOS Safari.
+- Adds institutional production README and deployment/operator documentation.
+- Adds GitHub Actions CI for Python 3.10-3.14 on Ubuntu and macOS.
+- Adds GitHub Pages deployment workflow for docs/.
+- Adds v0.11.0-RC1 qualification tests without weakening the inherited 181-test baseline.
+
+Security:
+- EXECUTION_POLICY_AUTHORIZED remains False by default.
+- Static dashboard never enables mining by itself.
+- HMAC-SHA256 signing is performed with WebCrypto in the browser; credentials are stored only when the operator explicitly enables local persistence.
+- Operators should prefer HTTPS and should never expose a mining control endpoint directly to an untrusted network.
+
+Qualification:
+- Baseline test suite: 181 tests retained.
+- v0.11.0-RC1 qualification tests added.
+- Clean compilation required: python -m compileall -q .
+- Archive root is exactly SYJ-Mining-Platform-v0.11.0-RC1/.
+- __pycache__, .pytest_cache, *.pyc, .env and build caches are excluded from the archive.

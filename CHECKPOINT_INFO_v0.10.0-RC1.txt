@@ -1,0 +1,8 @@
+SYJ-Mining-Platform v0.10.0-RC1
+Production Web Control Plane & Real-Time Telemetry Dashboard.
+Baseline: v0.9.0-RC1 cryptographically frozen.
+Required regression baseline: 140 tests preserved.
+New qualification: tests/test_v0_10_0.py + tests/test_v0_10_0_controls.py
+Qualification total: 167 tests passing after interactive-control hardening.
+Web runtime has zero Node/npm dependency and binds to 127.0.0.1:8080 by default.
+Execution policy remains fail-closed by default.

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f12">
+<title>SYJ Mining Control Plane</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">SYJ / MINING CONTROL PLANE</div><div class="sub">v0.11.0-RC1 · STATIC OPERATOR CONSOLE</div></div>
+  <div id="conn" class="badge offline">OFFLINE</div>
+</header>
+<main>
+<section class="panel config">
+  <div class="panel-title">ENDPOINT / OPERATOR ACCESS</div>
+  <div class="grid form">
+    <label>HTTP endpoint<input id="endpoint" placeholder="http://127.0.0.1:8081"></label>
+    <label>WebSocket endpoint<input id="wsEndpoint" placeholder="ws://127.0.0.1:8081/ws"></label>
+    <label>HMAC operator secret<input id="secret" type="password" placeholder="SYJ_AUTH_SECRET / psk_secret"></label>
+    <label class="check"><input id="remember" type="checkbox"> Remember endpoint + secret locally</label>
+  </div>
+  <div class="actions">
+    <button id="connect">CONNECT</button><button id="disconnect" class="muted">DISCONNECT</button>
+    <span id="msg" class="muted">Read-only until the node itself authorizes execution.</span>
+  </div>
+</section>
+
+<section class="stats">
+  <article><span>HASHRATE</span><strong id="hashrate">—</strong><small>H/s</small></article>
+  <article><span>WORKERS</span><strong id="workers">—</strong><small>active</small></article>
+  <article><span>ACCEPTED</span><strong id="accepted">—</strong><small>shares</small></article>
+  <article><span>REJECTED</span><strong id="rejected">—</strong><small>shares</small></article>
+</section>
+
+<section class="grid two">
+  <article class="panel">
+    <div class="panel-title">NODE STATE</div>
+    <div class="kv"><span>Miner</span><b id="miner">—</b></div>
+    <div class="kv"><span>Operational</span><b id="operational">—</b></div>
+    <div class="kv"><span>Stratum</span><b id="stratum">—</b></div>
+    <div class="kv"><span>Execution gate</span><b id="gate">—</b></div>
+    <div class="kv"><span>Lease</span><b id="lease">—</b></div>
+  </article>
+  <article class="panel">
+    <div class="panel-title">POWER / NETWORK</div>
+    <div class="kv"><span>Voltage</span><b id="voltage">—</b></div>
+    <div class="kv"><span>Current</span><b id="current">—</b></div>
+    <div class="kv"><span>Wattage</span><b id="wattage">—</b></div>
+    <div class="kv"><span>Socket latency</span><b id="latency">—</b></div>
+    <div class="kv"><span>Reconnects</span><b id="reconnects">—</b></div>
+  </article>
+</section>
+
+<section class="panel chart-panel">
+  <div class="panel-title">LIVE HASHRATE / 60 SAMPLE WINDOW</div>
+  <canvas id="chart" width="1200" height="260"></canvas>
+</section>
+
+<section class="grid two">
+  <article class="panel">
+    <div class="panel-title">CONTROL POLICY</div>
+    <pre id="policy">{}</pre>
+  </article>
+  <article class="panel">
+    <div class="panel-title">FLEET</div>
+    <pre id="fleet">{}</pre>
+  </article>
+</section>
+
+<section class="panel controls">
+  <div class="panel-title">OPERATOR CONTROLS</div>
+  <div class="actions">
+    <button data-control="start">START</button>
+    <button data-control="stop">STOP</button>
+    <button data-control="throttle">THROTTLE</button>
+    <button data-control="handoff">HANDOFF</button>
+  </div>
+  <small class="warning">Controls are server-authorized. This dashboard cannot override a fail-closed execution policy.</small>
+</section>
+</main>
+<footer>SYJ-Mining-Platform · zero-dependency static client · credentials stay in this browser only when explicitly persisted</footer>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "release": "0.11.0-RC1",
+  "status": "production deployment release candidate",
+  "baseline": "0.10.0",
+  "baseline_sha256": "60c2033220a148d5a0213f6324fd250c264faa9aed0cc0eaaf7cd6db8d637d5e",
+  "web_static": "docs/",
+  "pages_workflow": ".github/workflows/pages.yml",
+  "ci_workflow": ".github/workflows/ci.yml",
+  "security_default": {
+    "execution_policy_authorized": false
+  },
+  "baseline_tests": 181
+}

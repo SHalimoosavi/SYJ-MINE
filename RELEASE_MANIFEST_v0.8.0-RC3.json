@@ -1,0 +1,43 @@
+{
+  "version": "0.8.0-RC3",
+  "status": "RELEASE_CANDIDATE",
+  "baseline": {
+    "version": "0.8.0-RC2",
+    "sha256": "d794107338a4224d5d53fd38fb3430179e4fe936b67a8ccd87f2e9625acd456f"
+  },
+  "randomx_artifact": {
+    "size_bytes": 1311248,
+    "sha256": "7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d"
+  },
+  "execution_policy": {
+    "default_authorized": false,
+    "explicit_cli_flag": "--authorize-mining"
+  },
+  "rc2_hardening": [
+    "deterministic synchronous engine thread teardown",
+    "socket timeout-safe Stratum receive loop",
+    "socket shutdown/close on Stratum stop",
+    "immediate and monotonic telemetry sampling",
+    "Android/ARM Linux RandomX default flags=0 with explicit override"
+  ],
+  "operational_phases": [
+    "real RandomX ctypes backend with cache/dataset/VM lifecycle",
+    "Stratum v1 TCP/TLS session, jobs, difficulty, submissions and reconnect",
+    "lease/fencing-gated worker orchestration",
+    "dual-node heartbeat failover and authenticated handoff"
+  ],
+  "test_suite": {
+    "total_tests": 109,
+    "regression_and_integration_tests": 109,
+    "integration_module": "tests/test_v0_8_0.py",
+    "mock_server": "stratum_test_server.py",
+    "compileall": "PASS",
+    "thread_leak_check": "PASS"
+  },
+  "excluded_from_archive": [
+    "__pycache__",
+    ".pytest_cache"
+  ],
+  "release": "SYJ-Mining-Platform-v0.8.0-RC3",
+  "notes": "RC3: RandomXAPI-to-RandomXWorker adapter, preferred typed RandomXJob constructor, Stratum buffered-timeout hardening, and keyword-safe job construction."
+}

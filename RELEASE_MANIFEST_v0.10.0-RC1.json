@@ -1,0 +1,26 @@
+{
+  "product": "SYJ-Mining-Platform",
+  "release": "0.10.0-RC1",
+  "status": "Release Candidate",
+  "baseline": "0.9.0-RC1",
+  "scope": [
+    "Decoupled dependency-free web control plane",
+    "REST JSON API and WebSocket telemetry",
+    "Responsive single-file operator dashboard",
+    "Fleet, pool, lease, security and audit views",
+    "Fail-closed HMAC-authenticated control integration",
+    "Interactive HMAC control actions with explicit read-only fail-closed state"
+  ],
+  "regression_baseline": "140 tests preserved",
+  "tests": "tests/test_v0_10_0.py + tests/test_v0_10_0_controls.py",
+  "runtime": {
+    "node_npm_required": false,
+    "default_bind": "127.0.0.1:8080"
+  },
+  "security": {
+    "execution_policy_authorized_default": false,
+    "hmac": "HMAC-SHA256",
+    "single_active_lease": true
+  },
+  "test_count": 167
+}

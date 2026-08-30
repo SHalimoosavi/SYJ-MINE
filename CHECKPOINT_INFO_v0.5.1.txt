@@ -1,0 +1,11 @@
+SYJ Mining Platform v0.5.1 — Dual-Node Continuous Runtime
+
+Implemented continuous worker runtime, signed heartbeat, lease model, authenticated handoff, CLI/node agents, telemetry and expanded pytest coverage.
+Default backend is a local SHA-256 runtime workload for supervision testing; it is not pool mining.
+EXECUTION_POLICY_AUTHORIZED remains False.
+Artifact SHA256 remains 7149e7179574a7e64e0c3f819779306f0080c3eaad822b074960b7dcc2473d4d.
+Artifact size remains 1311248 bytes.
+
+Important distributed-systems limitation: two independent nodes plus heartbeat cannot provide absolute mutual exclusion during a network partition. Production fencing requires a shared external lease/fencing authority or equivalent mechanism.
+
+Next phase: real RandomX mining backend/pool integration only after explicit security/economic review.

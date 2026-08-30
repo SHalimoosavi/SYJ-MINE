@@ -1,0 +1,18 @@
+{
+  "pool_url": "stratum+ssl://pool.example:443",
+  "wallet_address": "",
+  "worker_name": "syj-pc",
+  "pc_threads": 4,
+  "termux_threads": 2,
+  "psk_secret": "",
+  "tls_enabled": true,
+  "execution_policy_authorized": false,
+  "randomx_library": "/usr/lib/librandomx.so",
+  "randomx_full_dataset": true,
+  "randomx_artifact": "/data/data/com.termux/files/home/SYJ-RandomX-v1.2.3-prepared/randomx-benchmark",
+  "lease_authority_host": "127.0.0.1",
+  "lease_authority_port": 8770,
+  "heartbeat_port": 8765,
+  "control_port": 8766,
+  "heartbeat_timeout": 30.0
+}

@@ -1,0 +1,33 @@
+{
+  "product": "SYJ-Mining-Platform",
+  "release": "0.10.0-RC2",
+  "status": "Release Candidate",
+  "baseline": "0.10.0-RC1",
+  "scope": [
+    "Authoritative control-plane state adapter",
+    "REST API and synchronized WebSocket telemetry",
+    "Real MiningEngine worker/hashrate state",
+    "Real Stratum state, jobs, targets and share counters",
+    "Authoritative lease generation/fencing/expiry telemetry",
+    "Hardware PowerCollector integration with unavailable semantics",
+    "HMAC/bearer authenticated controls with fail-closed execution policy",
+    "Start/stop/throttle/handoff through FleetController",
+    "Deterministic web shutdown and cache-free packaging"
+  ],
+  "security": {
+    "execution_policy_authorized_default": false,
+    "hmac": "HMAC-SHA256",
+    "bearer_supported": true,
+    "single_active_lease": true,
+    "direct_miner_memory_mutation_from_web": false
+  },
+  "runtime": {
+    "node_npm_required": false,
+    "default_bind": "127.0.0.1:8080"
+  },
+  "tests": {
+    "baseline_tests_preserved": true,
+    "rc2_test_file": "tests/test_v0_10_0_rc2.py"
+  },
+  "test_count": 174
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "SYJ-QC1-GOLDEN-REFERENCE/v0.4.22",
+  "candidate_arguments": ["--mine", "--jit", "--softAes", "--threads", "4", "--init", "4", "--nonces", "10000"],
+  "calculated_result": null,
+  "note": "Populate only from an independently established trusted 10000-nonce golden run. Never copy it from a QC1 candidate run."
+}

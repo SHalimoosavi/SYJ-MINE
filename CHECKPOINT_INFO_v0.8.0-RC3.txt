@@ -1,0 +1,4 @@
+SYJ Mining Platform v0.8.0-RC3
+RandomXAPI-to-RandomXWorker adapter hardening.
+Preferred typed RandomXJob(blob, seed_hash, target, algorithm="rx/0").
+Fail-closed execution remains default.
