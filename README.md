@@ -37,6 +37,7 @@ The project targets people who need to *know what a miner is actually doing* and
 - [Installation](#installation)
 - [Configuration reference](#configuration-reference)
 - [Quick start](#quick-start)
+- [Operations checklist](#operations-checklist)
 - [GitHub Pages deployment](#github-pages-deployment)
 - [Qualification](#qualification)
 - [Release hygiene](#release-hygiene)
@@ -222,19 +223,42 @@ flowchart TD
     E --> T[Real telemetry + audit]
 ```
 
-**Fail-closed by default.** `EXECUTION_POLICY_AUTHORIZED` is `False` out of the box. The web UI, health endpoint, and telemetry endpoint never imply mining authority — they report state, not intent.
+**Fail-closed by default.** `EXECUTION_POLICY_AUTHORIZED` is `False` out of the box. A healthy node is not, by itself, an authorized mining node — authorization, authentication, and lease ownership are three separate concerns, and all three are checked independently. The web UI, health endpoint, and telemetry endpoint never imply mining authority — they report state, not intent.
 
-**Authenticated control.** Operator controls (`fleet_protocol.py`) are signed with HMAC-SHA256, with optional bearer token support (`SYJ_AUTH_SECRET`, `psk_secret`).
+**Authenticated control.** Operator controls (`fleet_protocol.py`) are signed with HMAC-SHA256, with optional bearer token support. The operator secret is set via `SYJ_AUTH_SECRET`, which the application maps to `psk_secret`.
+
+Signed HTTP control requests carry:
+
+```text
+Content-Type: application/json
+X-SYJ-Request: <JSON signed envelope>
+X-SYJ-HMAC: <hex HMAC-SHA256 signature>
+```
+
+The signed envelope contains `method`, `params`, `nonce`, `timestamp`, and the JSON-RPC identity fields, and the request body's `params` must match the envelope's `params` exactly. On receipt, the server verifies — in order — the signature, the method, the replay window, execution policy, and fleet/lease authority, before dispatching the call.
+
+Supported control mutations:
+
+```text
+POST /api/v1/control/start
+POST /api/v1/control/stop
+POST /api/v1/control/throttle
+POST /api/v1/control/handoff
+```
 
 **Lease / fencing authority.** `lease_manager.py` issues a generation number and fencing token to the current lease owner. A primary node that loses its lease (e.g. heartbeat expiry) cannot mutate mining state, because the fencing check happens at the execution boundary — a secondary that acquires the next generation is the one authorized to act.
 
-**Deployment guidance:** for a remote node, use HTTPS/WSS or a trusted reverse proxy. Do not expose an unauthenticated mining control port to the public internet.
+**Deployment guidance:** for a remote node, use HTTPS/WSS and a trusted network boundary. Do not expose an unauthenticated mining control port to the public internet.
 
 Every request in the diagram above that fails authentication, policy, or lease/fencing checks is rejected and audited — live mutation of mining state is server-side authenticated and policy-gated end to end.
 
 ## Telemetry
 
 Telemetry is sourced from real subsystems (`control_plane_adapter.py`) — the dashboard does not synthesize values it hasn't received. The WebSocket state bus (`ws://<host>:<port>/ws`) sends a versioned hello frame followed by telemetry frames:
+
+```json
+{"type": "hello", "version": "0.11.0-RC2"}
+```
 
 ```json
 {
@@ -261,7 +285,7 @@ Telemetry is sourced from real subsystems (`control_plane_adapter.py`) — the d
 }
 ```
 
-Fields such as `hashrate_hps`, `voltage_v`, `current_a`, and `wattage_w` are `null` when the underlying subsystem has no real reading available (e.g. no power collector attached) — the platform reports absence of data rather than substituting a plausible-looking placeholder.
+Fields such as `hashrate_hps`, `voltage_v`, `current_a`, and `wattage_w` are `null` when the underlying subsystem has no real reading available (e.g. no power collector attached) — the platform reports absence of data rather than substituting a plausible-looking placeholder. Null is meaningful: it means "unavailable," not zero, and it is never fabricated.
 
 ## Operator dashboard
 
@@ -270,9 +294,11 @@ The dashboard lives in `docs/` and is the canonical, and only, frontend for this
 - Zero-dependency: no external frontend framework required.
 - Configurable at runtime: operators enter the HTTP and WebSocket endpoint for the node they want to observe.
 - Read-first: health, telemetry, fleet, and policy views are populated from real backend state over HTTP and WebSocket.
-- Signing-capable: browser WebCrypto is used for HMAC-SHA256 signing of control envelopes, with optional `sessionStorage` persistence for endpoint and secret.
+- Signing-capable: browser WebCrypto is used for HMAC-SHA256 signing of control envelopes, with optional `sessionStorage` persistence of endpoint and secret — an explicit operator choice. Never enable persistence on a shared device.
 - Responsive: desktop and mobile layouts.
 - Non-authoritative: the static client cannot enable execution when the server reports `fail_closed=true` — the node remains the source of truth.
+
+Operators open the deployed Pages URL and enter the HTTP endpoint (e.g. `http://127.0.0.1:8081`), the WebSocket endpoint (e.g. `ws://127.0.0.1:8081/ws`), and the HMAC operator secret. For public deployments, use HTTPS/WSS and a trusted network boundary.
 
 Deployment is via GitHub Pages: `.github/workflows/pages.yml` uploads `docs/` on push to `main` and deploys it automatically.
 
@@ -296,7 +322,10 @@ python -m pip install -r requirements.txt
 ```bash
 export SYJ_RANDOMX_LIBRARY=$PREFIX/lib/librandomx.so
 export SYJ_RANDOMX_FLAGS=0
+python -m syj_miner --mode termux status
 ```
+
+`SYJ_RANDOMX_FLAGS=0` is the documented ARM64 SoftAES deployment contract — do not copy x86-specific CPU feature flags into a Termux deployment.
 
 ### Ubuntu / Debian Linux
 
@@ -374,6 +403,21 @@ python -m syj_miner --web --web-port 8081 --authorize-mining
 ```
 
 This sets the explicit authorization flag only. Live mining additionally requires valid pool/wallet configuration, a working native RandomX backend, operator authentication, and lease authority.
+
+## Operations checklist
+
+Before enabling live mining on a node, the operator guide recommends:
+
+1. Verify the release archive's SHA-256.
+2. Run `python -m compileall -q .`.
+3. Run the full pytest suite.
+4. Confirm `GET /api/v1/control/policy` reports the expected execution state.
+5. Confirm telemetry is real and that unavailable measurements remain `null` rather than substituted.
+6. Confirm lease ownership and fencing are correct.
+7. Confirm pool/TLS settings.
+8. Perform an authenticated control test on a non-production node first.
+
+Never expose a mining control endpoint without an authenticated network boundary.
 
 ## GitHub Pages deployment
 
