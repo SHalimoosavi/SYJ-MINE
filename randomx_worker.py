@@ -220,7 +220,11 @@ class NativeRandomXBackend:
                 self.datasets.ensure(key)
                 self._job_key = key
                 self._generation += 1
-                self._cancel.clear()
+
+            # A pool may issue a replacement job using the same RandomX seed.
+            # The previous job may have cancelled the backend, so every new
+            # job must start with a clear cancellation state.
+            self._cancel.clear()
             return self._generation
 
     def _destroy_vms(self):
