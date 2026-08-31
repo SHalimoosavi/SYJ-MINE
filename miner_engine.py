@@ -248,7 +248,12 @@ class MiningEngine:
 
     def _telemetry(self):
         self._last_rate_mono = time.monotonic()
-        self._ingest_power()  # immediate first sample
+
+        # Take the first sample immediately so start() has deterministic
+        # telemetry readiness.
+        if not self._ingest_power():
+            return
+
         first = True
         try:
             while not self._stop.is_set():
@@ -256,26 +261,40 @@ class MiningEngine:
                     if self._stop.wait(self.telemetry_interval):
                         break
                 first = False
+
+                # Power sampling must happen before the best-effort thermal
+                # filesystem probe. On Android/Termux, a thermal sysfs read
+                # can occasionally be slow enough to starve a short telemetry
+                # interval and make periodic sampling timing-sensitive.
+                if not self._ingest_power():
+                    break
+
                 now = time.monotonic()
                 with self._lock:
                     delta = self._worker_hashes - self._last_hashes
                     dt = max(now - (self._last_rate_mono or now), 1e-9)
                     rate = delta / dt
                     self.last_hashrate_hps = rate
+
                     for wid, total in self._worker_hashes_by_id.items():
                         previous = self._last_worker_hashes.get(wid, 0)
-                        self._worker_hashrate_hps[wid] = max(0.0, (total - previous) / dt)
+                        self._worker_hashrate_hps[wid] = max(
+                            0.0,
+                            (total - previous) / dt,
+                        )
+
                     self._last_worker_hashes = dict(self._worker_hashes_by_id)
                     self.hashrate_history.append((time.time(), rate))
                     self._last_hashes = self._worker_hashes
                     self._last_rate_mono = now
+
+                # Thermal telemetry is explicitly best-effort and must not
+                # delay or prevent power sampling.
                 thermal = self._thermal()
                 if thermal is not None:
                     with self._lock:
                         self.last_thermal_c = thermal
                         self.thermal_history.append((time.time(), thermal))
-                if not self._ingest_power():
-                    break
         finally:
             self._first_telemetry_sample_ready.set()
 
